@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Share+Tech+Mono&display=swap');
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Share Tech Mono', monospace;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #0d0d0d;
+    color: #00ff41;
+    text-shadow: 0 0 5px #00ff41, 0 0 10px rgba(0, 255, 65, 0.5);
+    overflow: hidden;
+}
+
+.scanlines {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: linear-gradient(
+        to bottom,
+        rgba(18, 18, 18, 0) 50%,
+        rgba(0, 0, 0, 0.25) 50%
+    );
+    background-size: 100% 4px;
+    z-index: 1;
+    pointer-events: none;
+    animation: scan 0.1s linear infinite;
+}
+
+@keyframes scan {
+    from { background-position: 0 0; }
+    to { background-position: 0 4px; }
+}
+
+.container {
+    position: relative;
+    z-index: 10;
+}
+
+.terminal-window {
+    width: 400px;
+    border: 2px solid #00ff41;
+    background: rgba(0, 20, 0, 0.5);
+    box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.2), 0 0 30px rgba(0, 255, 65, 0.3);
+    animation: flicker 3s linear infinite;
+}
+
+@keyframes flicker {
+    0%, 18%, 22%, 25%, 53%, 57%, 100% {
+        box-shadow: inset 0 0 20px rgba(0, 255, 65, 0.2), 0 0 30px rgba(0, 255, 65, 0.3);
+        opacity: 1;
+    }
+    20%, 24%, 55% {
+        box-shadow: none;
+        opacity: 0.9;
+    }
+}
+
+.title-bar {
+    background: #00ff41;
+    color: #0d0d0d;
+    padding: 5px 10px;
+    display: flex;
+    align-items: center;
+    text-shadow: none;
+    font-weight: bold;
+}
+
+.dots {
+    display: flex;
+    margin-right: 10px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    margin-right: 5px;
+    background: #0d0d0d;
+    border: 1px solid #0d0d0d;
+}
+
+.terminal-body {
+    padding: 20px;
+}
+
+.glitch {
+    position: relative;
+    font-size: 48px;
+    text-align: center;
+    margin-bottom: 20px;
+    animation: glitch-anim 2.5s infinite linear alternate-reverse;
+}
+
+.glitch::before,
+.glitch::after {
+    content: attr(data-text);
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #0d0d0d;
+    overflow: hidden;
+}
+
+.glitch::before {
+    left: 2px;
+    text-shadow: -2px 0 #ff00c1;
+    animation: glitch-anim-2 1.5s infinite linear alternate-reverse;
+}
+
+.glitch::after {
+    left: -2px;
+    text-shadow: -2px 0 #00fff9, 2px 2px #ff00c1;
+    animation: glitch-anim-1 2s infinite linear alternate-reverse;
+}
+
+@keyframes glitch-anim-1 { 0% { clip-path: inset(5% 0 90% 0); } 100% { clip-path: inset(80% 0 5% 0); } }
+@keyframes glitch-anim-2 { 0% { clip-path: inset(95% 0 2% 0); } 100% { clip-path: inset(10% 0 83% 0); } }
+
+.prompt {
+    margin-bottom: 20px;
+    animation: blink-caret 1s step-end infinite;
+}
+
+@keyframes blink-caret {
+    from, to { border-right-color: transparent; }
+    50% { border-right: 2px solid #00ff41; }
+}
+
+.input-line {
+    display: flex;
+    align-items: center;
+    margin-bottom: 15px;
+}
+
+.input-line label {
+    margin-right: 10px;
+    white-space: nowrap;
+}
+
+.input-field {
+    flex-grow: 1;
+    background: transparent;
+    border: none;
+    outline: none;
+    color: #00ff41;
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 16px;
+    text-shadow: 0 0 5px #00ff41;
+    border-bottom: 1px dashed rgba(0, 255, 65, 0.4);
+}
+
+.login-btn {
+    width: 100%;
+    padding: 10px;
+    background: #00ff41;
+    color: #0d0d0d;
+    border: none;
+    text-shadow: none;
+    font-size: 18px;
+    cursor: pointer;
+    margin-top: 20px;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.login-btn:hover {
+    background: #0d0d0d;
+    color: #00ff41;
+    box-shadow: 0 0 15px #00ff41;
+}
+
+.footer-text {
+    margin-top: 20px;
+    font-size: 12px;
+    color: rgba(0, 255, 65, 0.6);
+}
